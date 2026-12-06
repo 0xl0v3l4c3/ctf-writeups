@@ -1,10 +1,10 @@
-# <Nome do Desafio> — <Evento>
+# <Challenge Name> — <Event>
 
 | | |
 |---|---|
-| **Event** | <evento> |
-| **Category** | <categoria> |
-| **Difficulty** | <dificuldade> |
+| **Event** | <event> |
+| **Category** | <category> |
+| **Difficulty** | <difficulty> |
 | **Points** | <pts> |
 | **Author (solve)** | L0v3l4c3 |
 | **Flag** | `FLAG{...}` (redacted) |
@@ -12,16 +12,16 @@
 ---
 
 ## TL;DR
-<2–4 linhas: a vulnerabilidade e a cadeia de exploração em resumo.>
+<2-4 lines: the vulnerability and the exploitation chain in brief.>
 
 ## Recon
-<o que a aplicação faz, superfície de ataque, pistas.>
+<what the app does, attack surface, clues.>
 
 ## Vulnerability
-<a(s) falha(s), com o trecho de código/evidência.>
+<the flaw(s), with the code snippet / evidence.>
 
 ## Exploitation
-<passo a passo com os payloads.>
+<step-by-step with the payloads.>
 
 ## Flag
 ```
@@ -29,7 +29,7 @@ FLAG{...}   # redacted
 ```
 
 ## Remediation
-<como corrigir.>
+<how to fix it.>
 
 ## Takeaways
-<o que ficou de aprendizado.>
+<what you learned.>
