@@ -102,7 +102,8 @@ renders in the generated CSS as:
 content: "x"; } @import url("http://example.com/"); .d{content:"";
 ```
 
-So we control CSS after the string. The obvious next step is SSRF — point
+So the break-out works — everything after the `content:` string is
+attacker-controlled CSS. The obvious next step is SSRF — point
 `url()` at `127.0.0.1` (many ports), cloud metadata, or other cards' CSS. Every
 attempt returned the same placeholder:
 
