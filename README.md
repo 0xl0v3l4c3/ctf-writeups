@@ -9,7 +9,7 @@ Write-ups from CTFs I play (solo and with team **f0rk(3);**). Handle: **L0v3l4c3
 | Event | Challenge | Category | Difficulty | Write-up |
 |---|---|---|---|---|
 | Hack the Web 2026 | Alertio | Web | Medium | [view](hack-the-web-2026/alertio/) |
-| DefCamp CTF 2026 | Aiscrimination | Web | Easy | [view](defcamp-ctf-2026/aiscrimination/) |
+| DefCamp CTF 2026 | AIscrimination | Web | Easy | [view](defcamp-ctf-2026/aiscrimination/) |
 
 ## Layout
 

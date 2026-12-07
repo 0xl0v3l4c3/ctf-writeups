@@ -1,4 +1,4 @@
-# Aiscrimination — DefCamp CTF 2026
+# AIscrimination — DefCamp CTF 2026
 
 | | |
 |---|---|
@@ -13,7 +13,7 @@
 
 ## TL;DR
 
-Aiscrimination is a satirical "human verification" feed. Each submission gets an
+AIscrimination is a satirical "human verification" feed. Each submission gets an
 "inclusion card" styled by a **per-card CSS file generated server-side** from the
 user-supplied `statement` field.
 
@@ -67,9 +67,9 @@ Every card links its own generated stylesheet:
 The server trusts `statement` enough to write it into a generated CSS file —
 that's the injection candidate.
 
-### SSTI? No.
+### Template probes echo straight back
 
-Template-engine probes in all three fields came back **verbatim**, unevaluated:
+Template-engine probes in all three fields came back **unevaluated**:
 
 ```
 {{7*7}} | ${7*7} | #{7*7} | <%= 7*7 %>   ->   {{7*7}} | ${7*7} | #{7*7} | <%= 7*7 %>
@@ -77,7 +77,7 @@ Template-engine probes in all three fields came back **verbatim**, unevaluated:
 
 No template engine sits behind any field.
 
-### XSS? No.
+### The page body is HTML-escaped
 
 ```
 <script>alert(1)</script>
@@ -87,7 +87,7 @@ No template engine sits behind any field.
 `comment` and `statement` are HTML-escaped (`&lt;script&gt;…`) everywhere they
 hit the page body, and `/comments/...` does the same. No reflected/stored XSS.
 
-### SSRF via `@import url(...)`? No.
+### The `@import url()` SSRF is a decoy
 
 Breaking out of the `content:` string confirmed real CSS injection. Submitting
 this `statement`:
@@ -116,7 +116,7 @@ should hang for seconds on a real connection attempt — instead `/join` answere
 in **~0.5s every time**, regardless of target. The server never opens a socket;
 `url()` imports are decorative.
 
-### "AI classifier" rabbit hole
+### The "AI classifier" is just a rate limiter
 
 Scripted bursts triggered a themed `429` page:
 
